@@ -1473,32 +1473,10 @@ function PlacementMetricsApp() {
           </div>
 
           <Card theme={theme} className="lg:col-span-5 p-6 sm:p-7">
-            <div className={`grid grid-cols-3 p-1 border ${theme.border} ${theme.subtle} ${theme.radius} mb-6`}>
-              {[
-                { id: 'student', label: 'Student' },
-                { id: 'coordinator', label: 'Coordinator' },
-                { id: 'admin', label: 'Super Admin' }
-              ].map((r) => (
-                <button
-                  key={r.id}
-                  type="button"
-                  onClick={() => {
-                    setAuthRoleTab(r.id);
-                    setLoginId(ROLE_META[r.id].sessionId);
-                  }}
-                  className={`py-1.5 text-xs font-medium ${theme.radius} transition ${
-                    authRoleTab === r.id ? `${theme.surface} ${theme.textPrimary} border ${theme.border}` : theme.textMuted
-                  }`}
-                >
-                  {r.label}
-                </button>
-              ))}
-            </div>
-
             <div className="mb-5">
               <h2 className="text-base font-semibold tracking-tight">
                 {authMode === 'login'
-                  ? `${ROLE_META[authRoleTab].label} Sign In`
+                  ? 'Sign In'
                   : authMode === 'register'
                   ? 'First-Time Registration'
                   : 'Reset Password'}
@@ -1575,34 +1553,12 @@ function PlacementMetricsApp() {
 
               <button type="submit" className={`w-full py-2 text-xs font-semibold ${theme.radius} ${theme.btnPrimary}`}>
                 {authMode === 'login'
-                  ? `Enter ${ROLE_META[authRoleTab].label} World`
+                  ? 'Enter World'
                   : authMode === 'register'
                   ? 'Verify College Email'
                   : 'Send Reset Link'}
               </button>
             </form>
-
-            <div className={`mt-5 pt-4 border-t ${theme.border} space-y-2.5`}>
-              <div className={`text-[11px] font-medium uppercase tracking-wider ${theme.textMuted}`}>
-                Launch Single Demo World
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                {[
-                  { id: 'student', label: 'Student' },
-                  { id: 'coordinator', label: 'Coordinator' },
-                  { id: 'admin', label: 'Super Admin' }
-                ].map((d) => (
-                  <button
-                    key={d.id}
-                    type="button"
-                    onClick={() => startRoleSession(d.id)}
-                    className={`py-1.5 text-xs font-medium border ${theme.border} ${theme.subtle} ${theme.radius} hover:opacity-80`}
-                  >
-                    {d.label}
-                  </button>
-                ))}
-              </div>
-            </div>
 
             <div className={`mt-4 pt-3 border-t ${theme.border} text-center text-xs ${theme.textMuted}`}>
               {authMode === 'login' ? (
